@@ -1,22 +1,19 @@
 from glacial_geomodel import GlacialGeoModel
 import matplotlib.pyplot as plt
 
+project_name = -'Glacial_SandLenses'
+
+surface_points_path = r"C:\Users\ewestad\Documents\Geomodel_5000\Geomodel_5000\SampleData\surface_points.csv"
+orientations_path = r"C:\Users\ewestad\Documents\Geomodel_5000\Geomodel_5000\SampleData\orientations.csv"
+
 # ---------------------------------------------------------------------------
 # Formations — ORDERED OLDEST TO YOUNGEST (deposition/erosion order).
 # Each entry: (formation_name, hex_color)
 # formation_name must exactly match the surface name in your
 # surface_points / orientations CSVs.
 # ---------------------------------------------------------------------------
-FORMATIONS = [
-    ('glacio_lacustrine_clay',  '#4A9B8E'),
-    ('moraine',                 '#7B2D2D'),   # youngest
-]
-
-# Optional per-formation fill alpha for cross sections (defaults to 0.85)
-FORMATION_ALPHAS = {
-    'glacio_lacustrine_clay': 0.85,
-    'moraine':                0.85,
-}
+df=pd.read_csv(surface_points_path)
+Formations = sorted(df['surface'].dropna().unique().tolist())
 
 # ---------------------------------------------------------------------------
 # Sand lenses — any number, each is an ellipsoid.
@@ -25,21 +22,15 @@ FORMATION_ALPHAS = {
 # name       : label used in legends / 3D view
 # color      : hex color for fill and 3D mesh
 # ---------------------------------------------------------------------------
-LENSES = [
-    dict(name='Eastern lens 1', cx=750, cy=752, cz=0,  ax=120, ay=60, az=15, color='#C8A882'),
-    dict(name='Eastern lens 2', cx=600, cy=752, cz=10, ax=100, ay=50, az=12, color='#C8A882'),
-    dict(name='Western lens 1', cx=300, cy=350, cz=10, ax=110, ay=55, az=13, color='#C8A882'),
-]
 
 model = GlacialGeoModel(
-    project_name='Glacial_SandLenses',
+    project_name=project_name,
     extent=[0, 1200, 0, 1200, -150, 250],
     resolution=[100, 100, 75],
     refinement=5,
-    surface_points_path=r'v1\surface_points.csv',
-    orientations_path=r'v1\orientations.csv',
+    surface_points_path=surface_points_path,
+    orientations_path=orientations_path,
     formations=FORMATIONS,
-    formation_alphas=FORMATION_ALPHAS,
 )
 
 model.build()
